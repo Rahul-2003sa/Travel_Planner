@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Travel Booker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>India Travel Booker</h1>
+
+    <!-- Select Locations -->
+    <label for="from">From:</label>
+    <input type="text" id="from" placeholder="Enter starting location" />
+
+    <label for="to">To:</label>
+    <input type="text" id="to" placeholder="Enter destination" />
+
+    <!-- Transport Options -->
+    <div class="mode-buttons">
+      <button id="busBtn">🚍 Bus</button>
+      <button id="trainBtn">🚆 Train</button>
+    </div>
+
+    <!-- Routes Display -->
+    <div id="routes" class="routes"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

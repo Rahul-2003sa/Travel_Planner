@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #fff;
+  color: #333;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+  width: 90%;
+  max-width: 500px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+label {
+  font-weight: 600;
+  margin: 0.5rem 0;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.mode-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin: 1rem 0;
+}
+
+.mode-buttons button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mode-buttons button:hover {
+  opacity: 0.85;
+}
+
+.routes {
+  margin-top: 1rem;
+}
+
+.route {
+  background: #f8f8f8;
+  padding: 1rem;
+  border-radius: 1rem;
+  margin: 0.6rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.route:hover {
+  background: #e9e9e9;
+}
+
+.price {
+  font-weight: bold;
+  color: #dd2476;
+}
+
+/* PAYMENT BOX (Dynamic Below Route) */
+.payment {
+  background: #f1f1f1;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0.6rem 0 1rem 0;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.counter button {
+  background: #ddd;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 10px;
+  transition: 0.2s;
+}
+
+.counter button:hover {
+  background: #ccc;
+}
+
+.passengerCount {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.payBtn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #36d1dc, #5b86e5);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.payBtn:hover {
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
