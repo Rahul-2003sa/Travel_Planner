@@ -6,8 +6,8 @@ exports.handler = async function(event, context) {
     const { amount } = JSON.parse(event.body);
 
     const razorpay = new Razorpay({
-      key_id: "YOUR_RAZORPAY_KEY",       // Replace with your Key ID
-      key_secret: "YOUR_RAZORPAY_SECRET" // Replace with your Key Secret
+      key_id: "rzp_test_RAQukVIhGD1KfY",       // Replace with your Key ID
+      key_secret: "tbr6PJLeCn14KU60GiFMnXr5" // Replace with your Key Secret
     });
 
     const options = {

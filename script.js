@@ -6,18 +6,42 @@ let currentRoute = null;
 let passengerCount = 1;
 let activePaymentSection = null;
 
+// 15 popular buses between Chennai and Hyderabad
 const busRoutes = [
-  { name: "Abhi Bus", time: "6:30 AM", price: 500 },
-  { name: "VRL Travels", time: "9:00 AM", price: 650 },
-  { name: "KSRTC", time: "11:45 AM", price: 450 },
-  { name: "Redbus Express", time: "10:15 PM", price: 700 }
+  { name: "IntrCity SmartBus", time: "18:30", price: 499 },
+  { name: "Vikram Travels", time: "19:30", price: 650 },
+  { name: "V Kaveri Travels", time: "21:15", price: 1170 },
+  { name: "Kaveri Travels", time: "19:00", price: 1100 },
+  { name: "FlixBus", time: "16:45", price: 928 },
+  { name: "zingbus Maxx", time: "19:55", price: 950 },
+  { name: "Orange Tours & Travels", time: "20:00", price: 1200 },
+  { name: "Kesineni Tours & Travels", time: "21:30", price: 1300 },
+  { name: "KPN Travels", time: "22:00", price: 1250 },
+  { name: "Sri Krishna Travels", time: "19:30", price: 1150 },
+  { name: "VKV Travels", time: "21:00", price: 1400 },
+  { name: "Bharathi Travels", time: "20:30", price: 1350 },
+  { name: "Yolo Bus", time: "19:45", price: 1050 },
+  { name: "LIMOLINER", time: "20:15", price: 1450 },
+  { name: "Shyamoli Paribahan Pvt Ltd", time: "19:00", price: 1100 }
 ];
 
+// 15 popular trains between Chennai and Hyderabad
 const trainRoutes = [
-  { name: "Rajdhani Express", time: "5:15 AM", price: 1200 },
-  { name: "Shatabdi Express", time: "7:45 AM", price: 1000 },
-  { name: "Duronto Express", time: "2:30 PM", price: 1500 },
-  { name: "Jan Shatabdi", time: "6:00 PM", price: 800 }
+  { name: "MAS NSL EXPRESS", time: "09:15", price: 415 },
+  { name: "CHARMINAR SF EXP", time: "17:30", price: 800 },
+  { name: "MAS CHZ SF EXP", time: "16:45", price: 750 },
+  { name: "KACHEGUDA EXP", time: "16:05", price: 700 },
+  { name: "MAS KCVL AC SPL", time: "18:00", price: 850 },
+  { name: "CBE BJU SPL", time: "15:00", price: 900 },
+  { name: "TPTY FESTVL SPECIAL", time: "15:00", price: 950 },
+  { name: "NARASAPUR HYDERABAD DECAN SPECIAL", time: "18:00", price: 1000 },
+  { name: "RAMESWARAM - SECUNDERABAD SPECIAL", time: "05:00", price: 1100 },
+  { name: "PUDUCHERRY - KACHEGUDA EXPRESS", time: "16:40", price: 1200 },
+  { name: "HYDERABAD EXPRESS", time: "18:20", price: 1250 },
+  { name: "CHARLAPALLI - MGR CHENNAI CENTRAL SF EXP", time: "17:00", price: 1300 },
+  { name: "MADURAI - SECUNDERABAD SF EXP", time: "10:00", price: 1350 },
+  { name: "TIRUNELVELI - SECUNDERABAD SF EXP", time: "12:00", price: 1400 },
+  { name: "TRICHY - SECUNDERABAD SF EXP", time: "14:00", price: 1450 }
 ];
 
 busBtn.addEventListener("click", () => showRoutes("bus"));
@@ -80,40 +104,39 @@ function selectRoute(routeDiv, route) {
     passengerCountEl.textContent = passengerCount;
   });
 
- payBtn.addEventListener("click", async () => {
-  const amount = currentRoute.price * passengerCount * 100; // in paise
+  payBtn.addEventListener("click", async () => {
+    const amount = currentRoute.price * passengerCount * 100; // in paise
 
-  // Call Netlify function to create order
-  const response = await fetch("/.netlify/functions/createOrder", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ amount })
+    // Call Netlify function to create order
+    const response = await fetch("/.netlify/functions/createOrder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount })
+    });
+
+    const order = await response.json();
+
+    const options = {
+      key: "rzp_test_RAQukVIhGD1KfY",
+      amount: order.amount,
+      currency: order.currency,
+      name: "India Travel Booker",
+      description: `${currentRoute.name} Ticket`,
+      order_id: order.id,
+      handler: function (response) {
+        alert(
+          `Payment Successful!\nPayment ID: ${response.razorpay_payment_id}\nRoute: ${currentRoute.name}\nPassengers: ${passengerCount}\nTotal Paid: ₹${currentRoute.price * passengerCount}`
+        );
+      },
+      prefill: {
+        name: "Rahul Satla",
+        email: "rahulsatla5656@gmail.com",
+        contact: "7731071239"
+      },
+      theme: { color: "#3399cc" }
+    };
+
+    const rzp1 = new Razorpay(options);
+    rzp1.open();
   });
-
-  const order = await response.json();
-
-  const options = {
-    key: "YOUR_RAZORPAY_KEY", // Key ID
-    amount: order.amount,
-    currency: order.currency,
-    name: "India Travel Booker",
-    description: `${currentRoute.name} Ticket`,
-    order_id: order.id,
-    handler: function (response) {
-      alert(
-        `Payment Successful!\nPayment ID: ${response.razorpay_payment_id}\nRoute: ${currentRoute.name}\nPassengers: ${passengerCount}\nTotal Paid: ₹${currentRoute.price * passengerCount}`
-      );
-    },
-    prefill: {
-      name: "Rahul Satla",
-      email: "rahulsatla5656@gmail.com",
-      contact: "7731071239"
-    },
-    theme: { color: "#3399cc" }
-  };
-
-  const rzp1 = new Razorpay(options);
-  rzp1.open();
-});
-
 }
