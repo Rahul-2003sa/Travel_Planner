@@ -6,7 +6,6 @@ let currentRoute = null;
 let passengerCount = 1;
 let activePaymentSection = null;
 
-// 15 popular buses between Chennai and Hyderabad
 const busRoutes = [
   { name: "IntrCity SmartBus", time: "18:30", price: 499 },
   { name: "Vikram Travels", time: "19:30", price: 650 },
@@ -25,7 +24,6 @@ const busRoutes = [
   { name: "Shyamoli Paribahan Pvt Ltd", time: "19:00", price: 1100 }
 ];
 
-// 15 popular trains between Chennai and Hyderabad
 const trainRoutes = [
   { name: "MAS NSL EXPRESS", time: "09:15", price: 415 },
   { name: "CHARMINAR SF EXP", time: "17:30", price: 800 },
@@ -107,36 +105,44 @@ function selectRoute(routeDiv, route) {
   payBtn.addEventListener("click", async () => {
     const amount = currentRoute.price * passengerCount * 100; // in paise
 
-    // Call Netlify function to create order
-    const response = await fetch("/.netlify/functions/createOrder", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount })
-    });
+    try {
+      // Use relative URL for Netlify dev
+      const response = await fetch("/.netlify/functions/createOrder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount })
+      });
 
-    const order = await response.json();
+      if (!response.ok) throw new Error("Failed to create order");
 
-    const options = {
-      key: "rzp_test_RAQukVIhGD1KfY",
-      amount: order.amount,
-      currency: order.currency,
-      name: "India Travel Booker",
-      description: `${currentRoute.name} Ticket`,
-      order_id: order.id,
-      handler: function (response) {
-        alert(
-          `Payment Successful!\nPayment ID: ${response.razorpay_payment_id}\nRoute: ${currentRoute.name}\nPassengers: ${passengerCount}\nTotal Paid: ₹${currentRoute.price * passengerCount}`
-        );
-      },
-      prefill: {
-        name: "Rahul Satla",
-        email: "rahulsatla5656@gmail.com",
-        contact: "7731071239"
-      },
-      theme: { color: "#3399cc" }
-    };
+      const order = await response.json();
 
-    const rzp1 = new Razorpay(options);
-    rzp1.open();
+      const options = {
+        key: "rzp_test_RAQukVIhGD1KfY",
+        amount: order.amount,
+        currency: order.currency,
+        name: "India Travel Booker",
+        description: `${currentRoute.name} Ticket`,
+        order_id: order.id,
+        handler: function (response) {
+          alert(
+            `Payment Successful!\nPayment ID: ${response.razorpay_payment_id}\nRoute: ${currentRoute.name}\nPassengers: ${passengerCount}\nTotal Paid: ₹${currentRoute.price * passengerCount}`
+          );
+        },
+        prefill: {
+          name: "Rahul Satla",
+          email: "rahulsatla5656@gmail.com",
+          contact: "7731071239"
+        },
+        theme: { color: "#3399cc" }
+      };
+
+      const rzp1 = new Razorpay(options);
+      rzp1.open();
+
+    } catch (err) {
+      console.error(err);
+      alert("Error creating payment order. Check console.");
+    }
   });
 }

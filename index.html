@@ -28,7 +28,16 @@
     <div id="routes" class="routes"></div>
 
   </div>
-
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="script.js"></script>
+  <button id="testPay">Test Pay</button>
+<script>
+document.getElementById("testPay").addEventListener("click", () => {
+  alert("Simulated Razorpay payment popup");
+  // You can call your handler here
+  console.log("Payment successful. Payment ID: MOCK12345");
+});
+</script>
+
 </body>
 </html>
